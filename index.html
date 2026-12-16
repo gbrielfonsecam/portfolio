@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Gabriel Mangueira — Analista de Dados</title><meta property="og:title" content="Gabriel Mangueira — Analista de Dados"><meta property="og:description" content="Portfólio interativo de Gabriel Mangueira: SQL, Python e Power BI, com projetos reais e números."><meta property="og:type" content="website"><meta property="og:url" content="https://gbrielfonsecam.github.io/portfolio/"><meta property="og:image" content="https://gbrielfonsecam.github.io/portfolio/capa.png"><meta name="twitter:card" content="summary_large_image">
+<title>Gabriel Mangueira — Analista de Dados</title>
 <meta name="description" content="Portfólio de Gabriel Mangueira: análise de dados com Python, SQL e Power BI. Projetos, skills e trajetória.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.05
   position:relative;
   min-height:100svh;
   display:flex;flex-direction:column;align-items:center;
-  padding:18px 16px 0;
+  padding:12px 16px 0;
   overflow:hidden;
   background:
     radial-gradient(ellipse 90% 60% at 50% 30%, var(--paper-2) 0%, transparent 70%),
@@ -92,7 +92,7 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.05
 
 .bubble{
   position:relative;z-index:7;
-  margin-top:18px;margin-bottom:24px;
+  margin-top:12px;margin-bottom:16px;
   transform:rotate(-1deg);
   background:var(--card);color:var(--ink);
   border:2.5px solid var(--line);border-radius:18px;
@@ -159,17 +159,17 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.05
 /* personagem anime aprovado, fundo removido, integrado na cena */
 .char-stage{
   position:relative;z-index:3;margin-top:2px;
-  width:min(560px,94vw);height:min(52svh,520px);
+  width:min(560px,94vw);height:min(39svh,460px);
   cursor:pointer;-webkit-tap-highlight-color:transparent;
 }
 .scene-disc{
-  position:absolute;left:50%;top:44%;width:min(430px,86vw);aspect-ratio:1;
+  position:absolute;left:50%;top:44%;width:min(400px,86vw);aspect-ratio:1;
   transform:translate(-50%,-50%);border-radius:50%;
   background:radial-gradient(circle at 50% 38%,var(--amber-soft) 0%,var(--amber) 78%);
   opacity:.42;
 }
 .scene-ring{
-  position:absolute;left:50%;top:44%;width:min(462px,92vw);aspect-ratio:1;
+  position:absolute;left:50%;top:44%;width:min(432px,92vw);aspect-ratio:1;
   transform:translate(-50%,-50%);border-radius:50%;
   border:3px dashed var(--amber);opacity:.55;
   animation:ringspin 52s linear infinite;
@@ -233,8 +233,11 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.05
 .spark.s2{right:12%;top:46%;color:var(--blue);animation-delay:.9s}
 .spark.s3{left:7%;top:58%;animation-delay:1.7s}
 @keyframes sparkle{0%,100%{transform:scale(.7) rotate(0deg);opacity:.45}50%{transform:scale(1.15) rotate(20deg);opacity:1}}
-/* raio de energia estilo Ciclope: dos olhos até o tópico em destaque */
-.aim{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:visible}
+/* raio de energia estilo Ciclope: dos olhos até o alvo mirado.
+   Desligado por padrão — só acende mirando num tópico ou num dado sujo. */
+.aim{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:visible;
+  opacity:0;transition:opacity .16s ease}
+.aim.on{opacity:1}
 .aim path{fill:none;stroke-linecap:round}
 .beam-glow path{stroke:#ff2015;stroke-width:15;opacity:.3;
   animation:beamglow .14s ease-in-out infinite alternate}
@@ -251,6 +254,103 @@ h1,h2,h3{font-family:"Bricolage Grotesque","Archivo",sans-serif;line-height:1.05
   animation:impactpulse .38s ease-in-out infinite alternate}
 .aim .eye-core{fill:#fff3ea}
 @keyframes impactpulse{from{transform:scale(.72);opacity:.28}to{transform:scale(1.28);opacity:.55}}
+
+/* dados sujos embaixo do personagem: mira neles e o papel queima */
+.dirty-zone{
+  position:relative;z-index:6;width:100%;max-width:520px;
+  margin-top:10px;padding:0 6px;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+}
+.dirty-label{
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-align:center;
+}
+.dirty-row{display:flex;justify-content:center;gap:14px;width:100%}
+.dirty{
+  --tilt:0deg;
+  position:relative;flex:1 1 0;max-width:142px;min-height:112px;
+  background:none;border:none;padding:0;cursor:pointer;
+  font:inherit;color:inherit;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+.dirty:nth-child(1){--tilt:-3deg}
+.dirty:nth-child(2){--tilt:1.5deg}
+.dirty:nth-child(3){--tilt:3deg}
+.dirty-paper{
+  position:absolute;inset:0;overflow:hidden;
+  display:flex;flex-direction:column;gap:5px;
+  padding:10px 11px 8px;text-align:left;
+  background:var(--card);border:2.5px solid var(--line);
+  border-radius:5px 16px 6px 6px;box-shadow:var(--shadow-sm);
+  transform:rotate(var(--tilt));
+  transition:transform .3s cubic-bezier(.34,1.56,.4,1);
+}
+.dirty-paper::before{
+  content:"";position:absolute;top:0;right:0;width:16px;height:16px;
+  background:linear-gradient(225deg,var(--paper) 49%,var(--amber-soft) 50%);
+  border-left:2px solid var(--line);border-bottom:2px solid var(--line);
+  border-bottom-left-radius:5px;
+}
+.dirty:hover .dirty-paper,.dirty:focus-visible .dirty-paper{
+  transform:rotate(0deg) translateY(-5px) scale(1.04);
+}
+.dirty:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:8px}
+.dirty-title,.dirty-lines,.dirty-tag{flex:none}
+.dirty-title{
+  font-family:"JetBrains Mono",monospace;font-size:.58rem;font-weight:700;
+  letter-spacing:.02em;text-transform:uppercase;color:var(--ink-soft);
+  padding-right:13px;white-space:nowrap;overflow:hidden;
+}
+.dirty-lines{
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;line-height:1.5;
+  color:var(--ink);white-space:nowrap;
+}
+.dirty-lines b{color:#c22e22}
+@media (prefers-color-scheme: dark){.dirty-lines b{color:#ff7a66}}
+.dirty-tag{
+  margin-top:auto;align-self:flex-start;
+  font-family:"JetBrains Mono",monospace;font-size:.64rem;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;
+  background:var(--amber);color:#1d1a16;
+  border:1.8px solid var(--line);border-radius:999px;padding:3px 8px;
+}
+.dirty-ash{
+  position:absolute;inset:6px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px dashed var(--ink-soft);border-radius:8px;
+  font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;
+  color:var(--ink-soft);opacity:0;transform:rotate(var(--tilt));
+  transition:opacity .3s;
+}
+.dirty.burned .dirty-paper{opacity:0;pointer-events:none}
+.dirty.burned .dirty-ash{opacity:.85}
+.dirty.burning .dirty-paper{
+  animation:dirtyburn .95s ease-in forwards;
+  box-shadow:0 0 26px rgba(255,90,31,.75),var(--shadow-sm);
+}
+@keyframes dirtyburn{
+  0%{opacity:1;clip-path:inset(0 0 0 0 round 6px);filter:none}
+  25%{filter:sepia(.9) saturate(3.2) hue-rotate(-18deg) brightness(1.25);
+      transform:rotate(var(--tilt)) translateY(-2px)}
+  55%{opacity:.92;clip-path:inset(38% 4% 0 7% round 6px);
+      filter:sepia(1) saturate(2.4) brightness(.75) contrast(1.2);
+      transform:rotate(calc(var(--tilt) + 2deg)) translateY(2px)}
+  100%{opacity:0;clip-path:inset(94% 38% 0 42% round 6px);filter:brightness(.4);
+       transform:rotate(calc(var(--tilt) + 4deg)) translateY(8px) scale(.92)}
+}
+.dirty.respawn .dirty-paper{animation:dirtyback .5s cubic-bezier(.34,1.56,.4,1)}
+@keyframes dirtyback{
+  0%{opacity:0;transform:rotate(var(--tilt)) translateY(14px) scale(.85)}
+  100%{opacity:1;transform:rotate(var(--tilt)) translateY(0) scale(1)}
+}
+.ember{position:absolute;z-index:8;pointer-events:none;border-radius:2px}
+@media (max-width:560px){
+  .dirty-row{gap:10px}
+  .dirty{min-height:102px}
+  .dirty-paper{padding:8px 8px 7px}
+  .dirty-lines{font-size:.64rem}
+  .dirty-label{font-size:.66rem}
+}
 
 .stage-hint{
   position:relative;z-index:5;
@@ -371,7 +471,9 @@ section{position:relative;padding:clamp(64px,10vw,110px) 20px}
   transition:transform .2s cubic-bezier(.34,1.8,.4,1),background .2s;
 }
 .guide-chips span:hover{transform:translateY(-3px) rotate(-1.5deg);background:var(--amber-soft)}
-.guide-chips span.hot{background:var(--blue);color:#fff}
+/* etiqueta da Twitch no roxo da marca, combinando com a página escura */
+.guide-chips span.hot{background:#9146ff;color:#fff}
+.guide-chips span.hot:hover{background:#772ce8}
 
 /* coleção geek: cartas do Exodia em destaque + pokébola */
 .exodia{
@@ -732,7 +834,7 @@ footer a:hover{text-decoration:underline}
   .topic{min-height:58px;padding:8px 3px;font-size:.8rem;border-radius:16px}
   .topic .t-ico{font-size:1.05rem}
   .topic small{display:none}
-  .char-stage{height:min(48svh,460px)}
+  .char-stage{height:min(42svh,420px)}
 }
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
@@ -740,6 +842,14 @@ footer a:hover{text-decoration:underline}
   .reveal{opacity:1;transform:none}
 }
 </style>
+<meta property="og:title" content="Gabriel Mangueira — Analista de Dados">
+<meta property="og:description" content="Portfólio interativo de Gabriel Mangueira — SQL, Python e Power BI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gbrielfonsecam.github.io/portfolio/">
+<meta property="og:image" content="https://gbrielfonsecam.github.io/portfolio/capa.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Gabriel Mangueira — Analista de Dados">
+<meta name="twitter:image" content="https://gbrielfonsecam.github.io/portfolio/capa.png">
 </head>
 <body>
 
@@ -752,7 +862,7 @@ footer a:hover{text-decoration:underline}
     <p class="role"><b>Analista de Dados</b><span class="sep">•</span>Analista de Suporte N1<span class="sep">•</span>SQL<span class="sep">•</span>Python<span class="sep">•</span>Power BI<span class="sep">•</span>IA</p>
   </div>
 
-  <div class="bubble" id="bubble">Passa o mouse num tópico — eu aponto pra ele!</div>
+  <div class="bubble" id="bubble">Passa o mouse num tópico — ou incinera um dado sujo aí embaixo!</div>
 
   <div class="arena" id="arena">
     <nav class="topics" id="topics" aria-label="Tópicos do portfólio">
@@ -792,6 +902,36 @@ footer a:hover{text-decoration:underline}
       <circle class="eye-core" id="eyeCoreL" r="2.6" cx="-40" cy="-40"/>
       <circle class="eye-core" id="eyeCoreR" r="2.6" cx="-40" cy="-40"/>
     </svg>
+
+    <div class="dirty-zone">
+      <p class="dirty-label">Dados sujos — passe o mouse para limpar os dados</p>
+      <div class="dirty-row">
+        <button class="dirty" type="button" aria-label="Incinerar dado sujo: tabela bagunçada">
+          <span class="dirty-paper" aria-hidden="true">
+            <span class="dirty-title">tabela.csv</span>
+            <span class="dirty-lines">nome;idade;;<br>João;abc;<br>MARIA;;SP</span>
+            <span class="dirty-tag">bagunçada</span>
+          </span>
+          <span class="dirty-ash" aria-hidden="true">limpo ✓</span>
+        </button>
+        <button class="dirty" type="button" aria-label="Incinerar dado sujo: valor nulo, NaN">
+          <span class="dirty-paper" aria-hidden="true">
+            <span class="dirty-title">dados.xlsx</span>
+            <span class="dirty-lines">idade: <b>NaN</b><br>salário: <b>NaN</b><br>cidade: <b>NaN</b></span>
+            <span class="dirty-tag">valor nulo</span>
+          </span>
+          <span class="dirty-ash" aria-hidden="true">limpo ✓</span>
+        </button>
+        <button class="dirty" type="button" aria-label="Incinerar dado sujo: registro duplicado">
+          <span class="dirty-paper" aria-hidden="true">
+            <span class="dirty-title">clientes.csv</span>
+            <span class="dirty-lines">id 42 · Ana<br>id 42 · Ana<br>id 42 · Ana</span>
+            <span class="dirty-tag">duplicado ×3</span>
+          </span>
+          <span class="dirty-ash" aria-hidden="true">limpo ✓</span>
+        </button>
+      </div>
+    </div>
   </div>
 
   <div class="stage-hint">
@@ -1168,14 +1308,28 @@ footer a:hover{text-decoration:underline}
   var eyeCoreL = document.getElementById("eyeCoreL");
   var eyeCoreR = document.getElementById("eyeCoreR");
   function setCircle(el, x, y){ el.setAttribute("cx", x); el.setAttribute("cy", y); }
+  /* o raio só liga mirando: tópico de cima ou papelzinho de dado sujo.
+     Saiu o mouse (ou o foco), desliga. */
+  var aimSvg = document.getElementById("aim");
+  var aimEl = null, aimKind = null;
+  function setAim(el, kind){
+    aimEl = el; aimKind = kind;
+    aimSvg.classList.add("on");
+    drawBeam();
+  }
+  function clearAim(el){
+    if (el && aimEl !== el) return;
+    aimEl = null; aimKind = null;
+    aimSvg.classList.remove("on");
+  }
   function drawBeam(){
-    if (selected < 0) return;
+    if (!aimEl) return;
     var a = arena.getBoundingClientRect();
-    var b = btns[selected].getBoundingClientRect();
+    var b = aimEl.getBoundingClientRect();
     var l = eyeL.getBoundingClientRect();
     var r = eyeR.getBoundingClientRect();
     var tx = b.left - a.left + b.width / 2;
-    var ty = b.bottom - a.top + 5;
+    var ty = aimKind === "dirty" ? b.top - a.top + 8 : b.bottom - a.top + 5;
     var lx = l.left - a.left + l.width / 2, ly = l.top - a.top + l.height / 2;
     var rx = r.left - a.left + r.width / 2, ry = r.top - a.top + r.height / 2;
     var dL = "M" + lx + " " + ly + " L" + tx + " " + ty;
@@ -1203,7 +1357,8 @@ footer a:hover{text-decoration:underline}
     })();
   }
 
-  function select(i){
+  function select(i, aim){
+    if (aim) setAim(btns[i], "topic");
     if (i === selected) return;
     selected = i;
     var t = TOPICS[i];
@@ -1230,18 +1385,29 @@ footer a:hover{text-decoration:underline}
   btns.forEach(function(b, i){
     b.addEventListener("pointerdown", function(e){ lastPointerType = e.pointerType || "mouse"; });
     b.addEventListener("pointerenter", function(e){
-      if (e.pointerType === "mouse") select(i);
+      if (e.pointerType === "mouse") select(i, true);
     });
-    b.addEventListener("focus", function(){ select(i); });
+    b.addEventListener("pointerleave", function(e){
+      if (e.pointerType === "mouse") clearAim(b);
+    });
+    b.addEventListener("focus", function(){ select(i, true); });
+    b.addEventListener("blur", function(){ clearAim(b); });
     b.addEventListener("click", function(){
       var wasSelected = (selected === i);
-      select(i);
+      select(i, true);
       if (navTimer) clearTimeout(navTimer);
-      /* no toque, dá um tempinho pra ver ele apontando antes de descer */
+      /* no toque, dá um tempinho pra ver o raio mirando antes de descer;
+         depois de descer, o raio desliga (não há mouse pra sair do ícone) */
       if (lastPointerType !== "mouse" && !wasSelected && !reduced){
-        navTimer = setTimeout(function(){ openTopic(i); }, 520);
+        navTimer = setTimeout(function(){
+          openTopic(i);
+          setTimeout(function(){ clearAim(b); }, 350);
+        }, 520);
       } else {
         openTopic(i);
+        if (lastPointerType !== "mouse"){
+          setTimeout(function(){ clearAim(b); }, 600);
+        }
       }
     });
   });
@@ -1249,7 +1415,7 @@ footer a:hover{text-decoration:underline}
   /* arrastar o dedo/mouse pelo palco troca o tópico (botões não fogem) */
   var dragStartX = null, dragStartSel = 2;
   arena.addEventListener("pointerdown", function(e){
-    if (e.target.closest(".topic")) return;
+    if (e.target.closest(".topic") || e.target.closest(".dirty")) return;
     dragStartX = e.clientX;
     dragStartSel = selected < 0 ? 2 : selected;
   });
@@ -1257,17 +1423,25 @@ footer a:hover{text-decoration:underline}
     if (dragStartX === null) return;
     var steps = Math.round((e.clientX - dragStartX) / 70);
     var idx = Math.max(0, Math.min(TOPICS.length - 1, dragStartSel + steps));
-    select(idx);
+    select(idx, true);
   });
-  window.addEventListener("pointerup", function(){ dragStartX = null; });
-  window.addEventListener("pointercancel", function(){ dragStartX = null; });
+  window.addEventListener("pointerup", function(e){
+    if (dragStartX === null) return;
+    dragStartX = null;
+    if (!(e.target.closest && e.target.closest(".topic"))) clearAim();
+  });
+  window.addEventListener("pointercancel", function(){
+    dragStartX = null;
+    clearAim();
+  });
+  window.addEventListener("blur", function(){ clearAim(); });
 
   /* setas do teclado navegam entre os tópicos */
   document.getElementById("topics").addEventListener("keydown", function(e){
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     var next = Math.max(0, Math.min(TOPICS.length - 1,
       (selected < 0 ? 2 : selected) + (e.key === "ArrowRight" ? 1 : -1)));
-    select(next);
+    select(next, true);
     btns[next].focus();
     e.preventDefault();
   });
@@ -1285,7 +1459,94 @@ footer a:hover{text-decoration:underline}
     setTimeout(function(){ charStage.classList.remove("excited"); }, 1400);
   });
 
+  /* ---------- dados sujos: o raio mira e o papel queima ---------- */
+  var dirtyBtns = Array.prototype.slice.call(document.querySelectorAll(".dirty"));
+  var dirtySay = [
+    "Incinerando a tabela bagunçada! 🔥",
+    "NaN detectado... e eliminado! 🔥",
+    "Duplicado? Aqui fica um registro só! 🔥"
+  ];
+  var dirtyLean = [{lean:-4, shift:-14}, {lean:0, shift:0}, {lean:4, shift:14}];
+  function spawnEmbers(btn){
+    if (reduced) return;
+    var a = arena.getBoundingClientRect();
+    var b = btn.getBoundingClientRect();
+    var colors = ["#ff5a1f", "#ffb03a", "#ff2a1e", "#8a7a63", "#3a332a"];
+    for (var k = 0; k < 26; k++){
+      var s = document.createElement("span");
+      s.className = "ember";
+      var size = 3 + Math.random() * 5;
+      s.style.width = size + "px";
+      s.style.height = size + "px";
+      s.style.left = (b.left - a.left + Math.random() * b.width) + "px";
+      s.style.top = (b.top - a.top + Math.random() * b.height * 0.75) + "px";
+      s.style.background = colors[k % colors.length];
+      if (k % 3 === 0) s.style.borderRadius = "50%";
+      arena.appendChild(s);
+      (function(el){
+        var dx = (Math.random() - 0.5) * 140;
+        var dy = -(45 + Math.random() * 115);
+        var anim = el.animate([
+          {transform: "translate(0,0) rotate(0deg) scale(1)", opacity: 1},
+          {transform: "translate(" + dx + "px," + dy + "px) rotate(" +
+             (Math.random() * 280 - 140) + "deg) scale(.3)", opacity: 0}
+        ], {duration: 750 + Math.random() * 650, easing: "cubic-bezier(.22,1,.36,1)"});
+        anim.onfinish = function(){ el.remove(); };
+      })(s);
+    }
+  }
+  function burnDirty(btn, i){
+    var state = btn.dataset.state || "idle";
+    if (state !== "idle"){
+      /* já queimando: só volta a mirar nele */
+      if (state === "burning") setAim(btn, "dirty");
+      return;
+    }
+    btn.dataset.state = "burning";
+    arena.style.setProperty("--lean", dirtyLean[i].lean + "deg");
+    arena.style.setProperty("--shift", dirtyLean[i].shift + "px");
+    setAim(btn, "dirty");
+    bubble.textContent = dirtySay[i];
+    bubble.classList.remove("pop");
+    void bubble.offsetWidth;
+    bubble.classList.add("pop");
+    setTimeout(function(){
+      btn.classList.add("burning");
+      spawnEmbers(btn);
+      setTimeout(function(){ spawnEmbers(btn); }, 330);
+    }, reduced ? 0 : 150);
+    setTimeout(function(){
+      btn.classList.remove("burning");
+      btn.classList.add("burned");
+      btn.dataset.state = "gone";
+      clearAim(btn);
+      /* depois de um tempinho o papel volta, pra brincar de novo */
+      setTimeout(function(){
+        btn.classList.remove("burned");
+        btn.classList.add("respawn");
+        btn.dataset.state = "idle";
+        setTimeout(function(){ btn.classList.remove("respawn"); }, 550);
+      }, 2600);
+    }, reduced ? 140 : 1180);
+  }
+  dirtyBtns.forEach(function(btn, i){
+    btn.addEventListener("pointerenter", function(e){
+      if (e.pointerType === "mouse") burnDirty(btn, i);
+    });
+    btn.addEventListener("pointerleave", function(e){
+      if (e.pointerType === "mouse") clearAim(btn);
+    });
+    btn.addEventListener("pointerdown", function(e){
+      if (e.pointerType !== "mouse") burnDirty(btn, i);
+    });
+    btn.addEventListener("focus", function(){ burnDirty(btn, i); });
+    btn.addEventListener("blur", function(){ clearAim(btn); });
+    btn.addEventListener("click", function(){ burnDirty(btn, i); });
+  });
+
+  /* abertura: Skills em destaque, mas o raio só liga quando mira */
   select(2);
+  bubble.textContent = "Passa o mouse num tópico — ou incinera um dado sujo aí embaixo!";
 
   /* ---------- reveal ao rolar ---------- */
   var io = new IntersectionObserver(function(entries){
